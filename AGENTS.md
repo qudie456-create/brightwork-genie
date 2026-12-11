@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Persisted state goes through `useStored` / `readStored` / `writeStored` in `src/lib/storage.ts` (keys in `KEYS`). Why: reads happen after hydration, so SSR and client renders match.
+- Scheduling and prioritisation rules live in `src/lib/planner.ts` as pure functions with tests in `src/test/planner.test.ts`. Why: the urgency/importance rules are the product's core logic.
+- AI output comes from `src/lib/demo-ai.ts`, and every request is described with `buildPrompt` (role, task, context, expected output). Why: one place to swap in a live model later; no model calls from browser code.
+- The app shell (sidebar, header, disclaimer footer) is in `src/routes/__root.tsx`; each tool is its own route. Why: shared navigation and notices on every page.
